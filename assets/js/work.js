@@ -19,9 +19,9 @@
     return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
   }
 
-  document.title = p.heading + " — " + p.sub + " | Ana Valeria Fernández";
+  document.title = p.heading + " — " + p.sub + " | Anaval Fernández";
   var d = document.querySelector('meta[name="description"]');
-  if (d) d.setAttribute("content", p.heading + " — " + p.sub + ". Produced by Ana Valeria Fernández.");
+  if (d) d.setAttribute("content", p.heading + " — " + p.sub + ". Produced by Anaval Fernández (Ana Valeria Fernández y Rojas).");
 
   main.innerHTML =
     '<a class="back" href="/#work">← All work</a>' +

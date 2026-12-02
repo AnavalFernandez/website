@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" class="theme-contact">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Ana Valeria Fernández</title>
+  <meta name="description" content="Get in touch with Ana Valeria Fernández, producer based in Berlin.">
+  <link rel="canonical" href="https://anavalfernandez.com/contact/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anavalfernandez.com/contact/">
+  <meta property="og:title" content="Contact — Ana Valeria Fernández">
+  <meta property="og:image" content="https://anavalfernandez.com/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#150A1C">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <main class="contact">
+    <div>
+      <h1>Let’s talk</h1>
+      <a class="mail" href="mailto:anaval.fernandez.prod@gmail.com">anaval.fernandez.prod@gmail.com</a><br>
+      <button class="copy" type="button" data-copy="anaval.fernandez.prod@gmail.com">Copy email</button>
+      <p class="city">Based in Berlin, Germany — available worldwide</p>
+    </div>
+  </main>
+
+  <nav aria-label="Pages">
+    <a class="pagelink left" href="/">Home</a>
+    <a class="pagelink right" href="/bio/">Bio</a>
+  </nav>
+
+  <footer class="foot">
+    <a href="/legal/">Impressum &amp; Privacy</a>
+  </footer>
+
+  <script>
+    document.querySelector(".copy").addEventListener("click", function (e) {
+      var b = e.currentTarget;
+      navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy).then(function () {
+        b.textContent = "Copied ✓";
+        setTimeout(function () { b.textContent = "Copy email"; }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>

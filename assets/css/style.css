@@ -75,6 +75,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 300; letter-spacing: -0.0
   font-size: clamp(34px, 4.6vw, 72px); font-weight: 300; letter-spacing: -0.025em;
   text-shadow: 0 1px 24px rgba(60, 10, 30, .25);
 }
+/* Mobile: the name always fits on one line (it is ~12.4× its font size wide; /13 leaves a small margin) */
+@media (max-width: 759px) {
+  .hero h1 { white-space: nowrap; font-size: min(calc((100vw - 2 * var(--gutter)) / 13), 46px); }
+}
 .hero .role {
   margin: clamp(10px, 1.2vw, 16px) auto 0; max-width: 34em;
   font: 300 clamp(14px, 1.2vw, 18px)/1.5 var(--display); letter-spacing: .02em; color: var(--cream);

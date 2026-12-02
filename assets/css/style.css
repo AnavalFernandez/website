@@ -90,7 +90,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 300; letter-spacing: -0.0
 /* ---------- HOME: marquee ---------- */
 .marquee { overflow: hidden; padding: clamp(32px, 5vw, 72px) 0 clamp(8px, 2vw, 24px); }
 .marquee-track { display: flex; width: max-content; animation: marquee 44s linear infinite; }
-.marquee span { font: 200 clamp(28px, 4.5vw, 72px)/1 var(--display); letter-spacing: -0.02em; color: var(--accent); white-space: nowrap; padding-right: 0.4em; }
+.marquee span { font: 200 clamp(30px, 4vw, 63px)/1 var(--display); /* ≈ 87% of the name on the home page */ letter-spacing: -0.02em; color: var(--accent); white-space: nowrap; padding-right: 0.4em; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- HOME: work list ---------- */

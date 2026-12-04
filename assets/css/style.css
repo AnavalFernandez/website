@@ -160,8 +160,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 300; letter-spacing: -0.0
 .bio-head .role { margin: 14px 0 0; font: 300 clamp(15px, 1.2vw, 19px)/1.5 var(--display); letter-spacing: .01em; color: var(--clockwork); }
 
 /* Brands: vertical ticker (Bio page, left column, from the top of the text down to the "Home" link) */
-.bio-body { display: grid; grid-template-columns: clamp(180px, 17vw, 230px) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; margin-top: clamp(56px, 8vw, 112px); }
-.brands { display: flex; flex-direction: column; height: var(--brands-h, 340px); border: 1px solid rgba(255,255,255,.22); padding: 22px 22px 0; }
+.bio-body { display: grid; grid-template-columns: clamp(180px, 17vw, 230px) minmax(0, 1fr) clamp(0px, 9vw, 150px); gap: clamp(28px, 4vw, 64px); align-items: start; margin-top: clamp(56px, 8vw, 112px); }
+.brands { display: flex; flex-direction: column; height: var(--brands-h, 340px); padding: 0; }
 .brands-label { margin: 0 0 14px; font: 500 clamp(18px, 1.5vw, 22px)/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--white); }
 .brands-roll { flex: 1; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
 .brands-track { list-style: none; margin: 0; padding: 0; animation: roll 55s linear infinite; }

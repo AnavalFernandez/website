@@ -14,7 +14,7 @@
   <meta name="theme-color" content="#0b0b0b">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=4">
 </head>
 <body>
   <main class="bio">
@@ -24,13 +24,14 @@
         <p class="role">Producer — Advertising, Music Videos, Photo, Documentaries, Events</p>
         <p class="city">Anaval Fernández · Berlin, Germany</p>
       </div>
-      <aside class="side">
-        <!-- When the portrait is ready, add it here, above the brands:
-             <figure class="portrait"><img src="/assets/portrait.jpg" alt="Portrait of Ana Valeria Fernández"></figure> -->
-        <div class="brands">
-          <p class="brands-label">Brands</p>
-          <p class="brand-now" aria-hidden="true"><span id="brand">NBA</span></p>
-          <ul class="sr-only" id="brand-list">
+    </header>
+
+    <!-- Portrait (optional, when ready): <figure class="portrait"><img src="/assets/portrait.jpg" alt="Portrait of Ana Valeria Fernández"></figure> -->
+    <div class="bio-body">
+      <aside class="brands" aria-labelledby="brands-label">
+        <p class="brands-label" id="brands-label">Brands</p>
+        <div class="brands-roll">
+          <ul class="brands-track" id="brand-list">
             <li>NBA</li><li>Lala</li><li>Teletón</li><li>Flamin’ Hot</li><li>Cheetos</li><li>Sprite</li><li>Nescafé</li>
             <li>Taster’s Choice</li><li>Burger King</li><li>Mondelēz</li><li>KFC</li><li>Bimbo</li><li>Wells Fargo</li><li>Velo</li>
             <li>Samsung</li><li>DiDi</li><li>Izzi</li><li>Citibanamex</li><li>Banco Azteca</li><li>Ben &amp; Frank</li><li>Ferrero Rocher</li>
@@ -38,13 +39,12 @@
           </ul>
         </div>
       </aside>
-    </header>
 
     <section class="bio-text" aria-label="Biography">
       <p>Ana Valeria Fernández is a Mexican Executive Producer and Creative Producer with over 12 years of experience developing, managing and bringing creative projects to life across audiovisual production, advertising, culture, entertainment and live events.</p>
       <button class="more" type="button" aria-expanded="false" aria-controls="bio-more">
         <span>More details</span>
-        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15l12 12 12-12"/></svg>
+        <span class="arrow"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15l12 12 12-12"/></svg></span>
       </button>
       <div class="bio-more" id="bio-more" hidden>
       <p>Her career has been shaped by working across different sides of the creative industry, collaborating with advertising agencies and leading production companies including The Maestros, Primo, Landia, Cicatriz, Central Films and Oriental Films. Throughout these collaborations, she has been involved in the production of commercials, music videos, still photography, documentaries and other audiovisual projects, overseeing the different stages of production and coordinating creative teams, clients, talent, crews and suppliers.</p>
@@ -55,6 +55,7 @@
       <p>With an academic background in Communication and Pedagogy, Ana approaches production as a combination of creative thinking, strategic planning and execution. Her experience across agencies, production houses, brands, cultural institutions and live experiences has given her a comprehensive understanding of how to navigate complex projects, build strong teams and turn ambitious ideas into tangible experiences.</p>
       </div>
     </section>
+    </div>
   </main>
 
   <nav aria-label="Pages">
@@ -63,17 +64,20 @@
   </nav>
 
   <script>
-    // Brands: one at a time, 1.5 s each, non-stop
+    // Brands: vertical ticker — the list is doubled so it loops seamlessly
     (function () {
-      var names = [].map.call(document.querySelectorAll("#brand-list li"), function (li) { return li.textContent; });
-      var el = document.getElementById("brand"), i = 0;
-      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      setInterval(function () {
-        i = (i + 1) % names.length;
-        if (reduce) { el.textContent = names[i]; return; }
-        el.classList.add("out");
-        setTimeout(function () { el.textContent = names[i]; el.classList.remove("out"); }, 250);
-      }, 1500);
+      var track = document.getElementById("brand-list"), box = track.closest(".brands");
+      [].forEach.call(track.querySelectorAll("li"), function (li) {
+        var c = li.cloneNode(true); c.setAttribute("aria-hidden", "true"); track.appendChild(c);
+      });
+      // desktop: box runs from the top of the text down to just above the "Home" link
+      function size() {
+        if (window.innerWidth < 760) { box.style.removeProperty("--brands-h"); return; }
+        var top = box.getBoundingClientRect().top + window.scrollY;
+        var home = document.querySelector(".pagelink.left").getBoundingClientRect().top;
+        box.style.setProperty("--brands-h", Math.max(260, home - 24 - top) + "px");
+      }
+      size(); window.addEventListener("resize", size);
     })();
     // "More details": reveal the full biography
     (function () {

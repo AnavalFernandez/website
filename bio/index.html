@@ -18,24 +18,42 @@
 </head>
 <body>
   <main class="bio">
-    <!-- When the portrait is ready: remove "no-portrait" below and add after the </div>:
-         <figure class="portrait"><img src="/assets/portrait.jpg" alt="Portrait of Ana Valeria Fernández"></figure> -->
-    <header class="bio-head no-portrait">
+    <header class="bio-head">
       <div>
         <h1>Ana Valeria Fernández y Rojas</h1>
         <p class="role">Producer — Advertising, Music Videos, Photo, Documentaries, Events</p>
         <p class="city">Anaval Fernández · Berlin, Germany</p>
       </div>
+      <aside class="side">
+        <!-- When the portrait is ready, add it here, above the brands:
+             <figure class="portrait"><img src="/assets/portrait.jpg" alt="Portrait of Ana Valeria Fernández"></figure> -->
+        <div class="brands">
+          <p class="brands-label">Brands</p>
+          <p class="brand-now" aria-hidden="true"><span id="brand">NBA</span></p>
+          <ul class="sr-only" id="brand-list">
+            <li>NBA</li><li>Lala</li><li>Teletón</li><li>Flamin’ Hot</li><li>Cheetos</li><li>Sprite</li><li>Nescafé</li>
+            <li>Taster’s Choice</li><li>Burger King</li><li>Mondelēz</li><li>KFC</li><li>Bimbo</li><li>Wells Fargo</li><li>Velo</li>
+            <li>Samsung</li><li>DiDi</li><li>Izzi</li><li>Citibanamex</li><li>Banco Azteca</li><li>Ben &amp; Frank</li><li>Ferrero Rocher</li>
+            <li>Snickers</li><li>Cheez-It</li><li>T-fal</li><li>Chokis</li><li>Oreo</li><li>Ritz</li>
+          </ul>
+        </div>
+      </aside>
     </header>
 
     <section class="bio-text" aria-label="Biography">
       <p>Ana Valeria Fernández is a Mexican Executive Producer and Creative Producer with over 12 years of experience developing, managing and bringing creative projects to life across audiovisual production, advertising, culture, entertainment and live events.</p>
+      <button class="more" type="button" aria-expanded="false" aria-controls="bio-more">
+        <span>More details</span>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15l12 12 12-12"/></svg>
+      </button>
+      <div class="bio-more" id="bio-more" hidden>
       <p>Her career has been shaped by working across different sides of the creative industry, collaborating with advertising agencies and leading production companies including The Maestros, Primo, Landia, Cicatriz, Central Films and Oriental Films. Throughout these collaborations, she has been involved in the production of commercials, music videos, still photography, documentaries and other audiovisual projects, overseeing the different stages of production and coordinating creative teams, clients, talent, crews and suppliers.</p>
       <p>Her experience also extends into the specialized world of tabletop production. As an Executive Producer at FFFRAME, a creative production studio focused on tabletop, special effects and 3D animation, she has worked on projects requiring a high level of technical coordination, creative problem-solving and production management.</p>
       <p>On the agency side, she worked as a Project Manager at Virtue, VICE Media’s creative agency, coordinating creative projects and bringing together different teams and disciplines to deliver work from concept through execution.</p>
       <p>Beyond audiovisual production, Ana has built a diverse background in brand experiences, cultural management and event production. At Soho, a Mexican fashion brand, she was responsible for producing monthly window displays, as well as brand events, activations and special projects. Her experience in social events began with ACT Eventos, later expanding into entertainment and corporate productions through companies and projects including Súbito, Peak, Matraka and Hyper.</p>
       <p>An important chapter of her career took place at Universidad Iberoamericana, where she spent nearly two years as Cultural Manager at the Centro de Pensamiento Crítico (CEX). During this time, she participated in the development and production of cultural programming, exhibitions and events, as well as the inauguration of the CEX’s first location outside the university campus.</p>
       <p>With an academic background in Communication and Pedagogy, Ana approaches production as a combination of creative thinking, strategic planning and execution. Her experience across agencies, production houses, brands, cultural institutions and live experiences has given her a comprehensive understanding of how to navigate complex projects, build strong teams and turn ambitious ideas into tangible experiences.</p>
+      </div>
     </section>
   </main>
 
@@ -43,6 +61,33 @@
     <a class="pagelink left" href="/">Home</a>
     <a class="pagelink right" href="/contact/">Contact</a>
   </nav>
+
+  <script>
+    // Brands: one at a time, 1.5 s each, non-stop
+    (function () {
+      var names = [].map.call(document.querySelectorAll("#brand-list li"), function (li) { return li.textContent; });
+      var el = document.getElementById("brand"), i = 0;
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setInterval(function () {
+        i = (i + 1) % names.length;
+        if (reduce) { el.textContent = names[i]; return; }
+        el.classList.add("out");
+        setTimeout(function () { el.textContent = names[i]; el.classList.remove("out"); }, 250);
+      }, 1500);
+    })();
+    // "More details": reveal the full biography
+    (function () {
+      var btn = document.querySelector(".more"), more = document.getElementById("bio-more");
+      btn.addEventListener("click", function () {
+        more.hidden = false;
+        btn.setAttribute("aria-expanded", "true");
+        requestAnimationFrame(function () { more.classList.add("open"); });
+        more.setAttribute("tabindex", "-1");
+        btn.remove();
+        more.focus({ preventScroll: true });
+      });
+    })();
+  </script>
 
   <footer class="foot">
     <a href="/legal/">Impressum &amp; Privacy</a>

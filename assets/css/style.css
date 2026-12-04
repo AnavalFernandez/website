@@ -192,7 +192,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 300; letter-spacing: -0.0
 .portrait .placeholder { font: 400 12px/1.4 var(--text); letter-spacing: .12em; text-transform: uppercase; opacity: .45; text-align: center; padding: 8px; }
 .bio-text { max-width: 40em; margin: 0 auto; }
 .bio-text p { margin: 0 0 1.3em; }
-.bio-text p:first-child { font: 300 1.3em/1.5 var(--display); }
+.bio-text > p:first-child { font: 300 1.3em/1.5 var(--display); }
 @media (max-width: 759px) {
   .portrait { width: 62%; max-width: 280px; }
 }
